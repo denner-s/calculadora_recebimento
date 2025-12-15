@@ -2,64 +2,78 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+
+<!-- 🔴 ESSENCIAL PARA MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Calculadora de Palete</title>
 
 <style>
+    * {
+        box-sizing: border-box;
+    }
+
     body {
         font-family: Arial, sans-serif;
         background: #f2f2f2;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
         margin: 0;
+        padding: 15px;
     }
 
     .container {
         background: #fff;
-        padding: 25px;
-        width: 350px;
-        border-radius: 10px;
+        padding: 20px;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        border-radius: 12px;
         box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        text-align: center;
     }
 
     h2 {
         margin-bottom: 20px;
+        font-size: 22px;
+        text-align: center;
     }
 
     .field {
-        text-align: left;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
     }
 
     label {
         display: block;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
         font-weight: bold;
+        font-size: 14px;
     }
 
     input[type="number"] {
         width: 100%;
-        padding: 6px;
-        box-sizing: border-box;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
     }
 
     .radio-group {
         display: flex;
-        gap: 10px;
-        margin-bottom: 10px;
+        gap: 15px;
+        margin-top: 5px;
+    }
+
+    .radio-group label {
+        font-size: 15px;
     }
 
     button {
-        padding: 10px;
+        padding: 14px;
         width: 100%;
         background: #007bff;
         color: white;
         border: none;
-        border-radius: 5px;
+        border-radius: 8px;
         cursor: pointer;
-        font-size: 16px;
+        font-size: 18px;
         margin-top: 10px;
     }
 
@@ -78,15 +92,20 @@
     }
 
     .peso {
-        font-size: 32px;
+        font-size: 36px;
         font-weight: bold;
-        margin: 15px 0;
+        margin: 20px 0;
+        color: #007bff;
     }
 
-    .footer {
-        margin-top: 20px;
-        font-size: 12px;
-        color: #777;
+    /* 🔹 Ajustes extras para telas muito pequenas */
+    @media (max-width: 360px) {
+        .peso {
+            font-size: 30px;
+        }
+        button {
+            font-size: 16px;
+        }
     }
 </style>
 </head>
@@ -96,7 +115,7 @@
 <div class="container">
 
     <div id="formulario">
-        <h2>Calculadora de Palete</h2>
+        <h2>Calculadora</h2>
 
         <div class="field">
             <label>Possui palete?</label>
@@ -127,7 +146,7 @@
         </div>
 
         <div class="field">
-            <label>Quantidade de embalagens por caixa</label>
+            <label>Qtd de embalagens por caixa</label>
             <input type="number" id="qtdEmbalagem">
         </div>
 
@@ -145,10 +164,6 @@
         <button onclick="novoCalculo()">Novo cálculo</button>
     </div>
 
-    <div class="footer">
-        Criado por Denner Sousa
-    </div>
-
 </div>
 
 <script>
@@ -163,26 +178,25 @@
     });
 
     function calcular() {
-        const qtdCaixas = Number(document.getElementById('qtdCaixas').value);
-        const taraCaixa = Number(document.getElementById('taraCaixa').value);
-        const pesoEmbalagem = Number(document.getElementById('pesoEmbalagem').value);
-        const qtdEmbalagem = Number(document.getElementById('qtdEmbalagem').value);
-        const pesoTotal = Number(document.getElementById('pesoTotal').value);
+        const qtdCaixas = Number(document.getElementById('qtdCaixas').value) || 0;
+        const taraCaixa = Number(document.getElementById('taraCaixa').value) || 0;
+        const pesoEmbalagem = Number(document.getElementById('pesoEmbalagem').value) || 0;
+        const qtdEmbalagem = Number(document.getElementById('qtdEmbalagem').value) || 0;
+        const pesoTotal = Number(document.getElementById('pesoTotal').value) || 0;
 
         const paleteSelecionado =
             document.querySelector('input[name="palete"]:checked').value;
 
-        const pesoPalete = paleteSelecionado === 'sim'
-            ? Number(document.getElementById('pesoPalete').value)
-            : 0;
+        const pesoPalete =
+            paleteSelecionado === 'sim'
+                ? Number(document.getElementById('pesoPalete').value) || 0
+                : 0;
 
         const pesoCaixas = qtdCaixas * taraCaixa;
-        const pesoEmbalagens = qtdCaixas * (pesoEmbalagem * qtdEmbalagem);
+        const pesoEmbalagens = qtdCaixas * qtdEmbalagem * pesoEmbalagem;
 
-        let resultado =
+        const resultado =
             pesoTotal - pesoPalete - pesoCaixas - pesoEmbalagens;
-
-        resultado = Math.max(resultado, 0);
 
         document.getElementById('valorResultado').innerText =
             resultado.toFixed(2) + " KG";
@@ -194,7 +208,9 @@
     function novoCalculo() {
         document.getElementById('formulario').style.display = 'block';
         document.getElementById('resultado').style.display = 'none';
-        document.querySelectorAll('input[type="number"]').forEach(input => input.value = '');
+        document.querySelectorAll('input[type="number"]').forEach(
+            input => input.value = ''
+        );
     }
 </script>
 
